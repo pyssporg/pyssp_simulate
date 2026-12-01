@@ -219,6 +219,17 @@ def _config_payload(
     recording_interval = (
         spec.recording_interval if spec.recording_interval is not None else step
     )
+    executor = {
+        "method": spec.executor_method,
+        "thread_pool_workers": 5,
+        "forward_derivatives": True,
+        "sub_step": step,
+        "jacobi": {"parallel": True, "method": 1},
+        "seidel": {"parallel": False},
+    }
+    if spec.executor_options:
+        executor.update(spec.executor_options)
+
     simulation = {
         "ssp": str(runtime_root),
         "ssd": ssd_name,
@@ -228,14 +239,7 @@ def _config_payload(
         "tolerance": spec.tolerance,
         "realtime": spec.realtime,
         "working_dir": str(work_dir),
-        "executor": {
-            "method": "jacobi",
-            "thread_pool_workers": 5,
-            "forward_derivatives": True,
-            "sub_step": step,
-            "jacobi": {"parallel": True, "method": 1},
-            "seidel": {"parallel": False},
-        },
+        "executor": executor,
         "recording": {
             "enable": True,
             "wait_for": True,

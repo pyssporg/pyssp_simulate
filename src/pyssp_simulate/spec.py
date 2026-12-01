@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import tempfile
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
@@ -48,6 +48,11 @@ class SimulationSpec:
         ignore it.
     :param log_fmu: ssp4sim only. Enable FMU-level engine logging. Other
         backends ignore it.
+    :param executor_method: ssp4sim only. Executor method name
+        (``"jacobi"`` by default, or ``"seidel"``). Other backends ignore it.
+    :param executor_options: ssp4sim only. Extra keys merged into the
+        ``simulation.executor`` block, for example
+        ``{"la2": {"iterations": 20}}``. Other backends ignore it.
     :raises FileNotFoundError: if ``ssp`` does not exist.
     :raises ValueError: if ``ssp`` is a directory without a top-level
         ``.ssd`` file, if ``stop_time`` is not greater than ``start_time``,
@@ -68,6 +73,8 @@ class SimulationSpec:
     realtime: bool = False
     recording_interval: float | None = None
     log_fmu: bool = False
+    executor_method: str = "jacobi"
+    executor_options: Mapping[str, object] | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "ssp", Path(self.ssp))
@@ -76,6 +83,8 @@ class SimulationSpec:
         if self.working_dir is not None:
             object.__setattr__(self, "working_dir", Path(self.working_dir))
         object.__setattr__(self, "omsimulator_options", tuple(self.omsimulator_options))
+        if self.executor_options is not None:
+            object.__setattr__(self, "executor_options", dict(self.executor_options))
 
         if not self.ssp.exists():
             raise FileNotFoundError(f"SSP path does not exist: {self.ssp}")
@@ -145,4 +154,6 @@ def spec_summary(spec: SimulationSpec) -> dict:
         "realtime": spec.realtime,
         "recording_interval": spec.recording_interval,
         "log_fmu": spec.log_fmu,
+        "executor_method": spec.executor_method,
+        "executor_options": dict(spec.executor_options) if spec.executor_options else None,
     }

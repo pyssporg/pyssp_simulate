@@ -162,6 +162,29 @@ def test_ssp4sim_fields_default(tmp_path: Path):
     assert spec.realtime is False
     assert spec.recording_interval is None
     assert spec.log_fmu is False
+    assert spec.executor_method == "jacobi"
+
+
+def test_spec_summary_reports_executor_method(tmp_path: Path):
+    ssp = tmp_path / "model.ssp"
+    ssp.write_bytes(b"")
+    spec = SimulationSpec(
+        ssp=ssp, start_time=0.0, stop_time=1.0, executor_method="seidel"
+    )
+    assert spec.executor_method == "seidel"
+    assert spec_summary(spec)["executor_method"] == "seidel"
+
+
+def test_spec_summary_reports_executor_options(tmp_path: Path):
+    ssp = tmp_path / "model.ssp"
+    ssp.write_bytes(b"")
+    options = {"la2": {"iterations": 20}}
+    spec = SimulationSpec(
+        ssp=ssp, start_time=0.0, stop_time=1.0,
+        executor_method="la2", executor_options=options,
+    )
+    assert spec.executor_options == options
+    assert spec_summary(spec)["executor_options"] == options
 
 
 def test_spec_summary_reports_ssp4sim_fields(tmp_path: Path):

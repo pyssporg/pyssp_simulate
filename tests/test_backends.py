@@ -379,9 +379,48 @@ def test_ssp4sim_config_defaults_match_previous_behaviour(tmp_path: Path):
 
     simulation = payload["simulation"]
     assert simulation["realtime"] is False
+    assert simulation["executor"]["method"] == "jacobi"
     assert simulation["recording"]["interval"] == 0.1
     assert simulation["recording"]["csv"]["interval"] == 0.1
     assert simulation["log"]["fmu"] is False
+
+
+@pytest.mark.level_contract
+def test_ssp4sim_config_threads_executor_method(tmp_path: Path):
+    ssp = _synthetic_ssp_dir(tmp_path)
+    payload = _config_payload(
+        spec=_ssp4sim_spec(ssp, executor_method="seidel"),
+        runtime_root=ssp,
+        ssd_name="SystemStructure.ssd",
+        work_dir=tmp_path,
+        result_file=tmp_path / "result.csv",
+        log_file=tmp_path / "sim.log",
+        step=0.1,
+    )
+
+    assert payload["simulation"]["executor"]["method"] == "seidel"
+
+
+@pytest.mark.level_contract
+def test_ssp4sim_config_threads_executor_options(tmp_path: Path):
+    ssp = _synthetic_ssp_dir(tmp_path)
+    payload = _config_payload(
+        spec=_ssp4sim_spec(
+            ssp,
+            executor_method="la2",
+            executor_options={"la2": {"iterations": 20}},
+        ),
+        runtime_root=ssp,
+        ssd_name="SystemStructure.ssd",
+        work_dir=tmp_path,
+        result_file=tmp_path / "result.csv",
+        log_file=tmp_path / "sim.log",
+        step=0.1,
+    )
+
+    executor = payload["simulation"]["executor"]
+    assert executor["method"] == "la2"
+    assert executor["la2"] == {"iterations": 20}
 
 
 @pytest.mark.level_contract
