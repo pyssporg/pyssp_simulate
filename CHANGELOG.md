@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Bump the `pyssp4sim` engine pin to v0.4.1 (public GitHub release wheel).
+  ssp4sim 0.4 removed `simulation.realtime`; the backend now maps
+  `SimulationSpec.realtime` to `simulation.speed` (0.0 unlimited, 1.0 realtime).
+
 ## [0.4.0] - 2026-11-24
 
 ### Added

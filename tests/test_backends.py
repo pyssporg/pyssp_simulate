@@ -378,7 +378,8 @@ def test_ssp4sim_config_defaults_match_previous_behaviour(tmp_path: Path):
     )
 
     simulation = payload["simulation"]
-    assert simulation["realtime"] is False
+    assert simulation["speed"] == 0.0
+    assert "realtime" not in simulation
     assert simulation["executor"]["method"] == "jacobi"
     assert simulation["recording"]["interval"] == 0.1
     assert simulation["recording"]["csv"]["interval"] == 0.1
@@ -439,7 +440,7 @@ def test_ssp4sim_config_threads_opt_in_fields(tmp_path: Path):
     )
 
     simulation = payload["simulation"]
-    assert simulation["realtime"] is True
+    assert simulation["speed"] == 1.0
     assert simulation["recording"]["interval"] == 0.25
     assert simulation["recording"]["csv"]["interval"] == 0.25
     assert simulation["log"]["fmu"] is True

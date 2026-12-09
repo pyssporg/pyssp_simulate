@@ -6,7 +6,7 @@ PyPI, so the wheel is pinned as a direct reference in this package's base
 dependencies, guarded by a platform marker because only Linux x86_64 is
 published:
 
-    pyssp4sim @ https://github.com/pyssporg/ssp4sim/releases/download/v0.3.5/pyssp4sim-0.3.5-cp39-abi3-linux_x86_64.whl
+    pyssp4sim @ https://github.com/pyssporg/ssp4sim/releases/download/v0.4.1/pyssp4sim-0.4.1-cp39-abi3-linux_x86_64.whl
 
 The engine is driven by a JSON configuration file and is executed in a
 child process for two reasons: it does not reliably return control to
@@ -237,7 +237,8 @@ def _config_payload(
         "stop_time": spec.stop_time,
         "timestep": step,
         "tolerance": spec.tolerance,
-        "realtime": spec.realtime,
+        # ssp4sim 0.4 removed simulation.realtime; 0 = unlimited, 1.0 = realtime.
+        "speed": 1.0 if spec.realtime else 0.0,
         "working_dir": str(work_dir),
         "executor": executor,
         "recording": {

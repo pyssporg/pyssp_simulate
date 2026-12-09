@@ -86,11 +86,11 @@ current platforms but can fail on some distributions (for example Ubuntu
 
 ssp4sim is not on PyPI. Its Linux x86_64 wheels are pinned as a direct
 reference in the base dependencies (guarded by a platform marker), so a
-Linux x86_64 install already has the known-good 0.3.6 build; elsewhere
+Linux x86_64 install already has the known-good 0.4.1 build; elsewhere
 install it by hand:
 
 ```bash
-pip install https://github.com/pyssporg/ssp4sim/releases/download/v0.3.6/pyssp4sim-0.3.6-cp39-abi3-linux_x86_64.whl
+pip install https://github.com/pyssporg/ssp4sim/releases/download/v0.4.1/pyssp4sim-0.4.1-cp39-abi3-linux_x86_64.whl
 ```
 
 The engine is driven by a generated JSON configuration and runs in a
@@ -137,13 +137,13 @@ engine package:
 | Backend | Environment variable | Directory contains |
 | --- | --- | --- |
 | `omsimulator` | `OMSIMULATOR_PYTHON_PATH` | an `OMSimulator` package |
-| `ssp4sim` | `SSP4SIM_PYTHON_PATH` | a `pyssp4sim` package (for example `build/public/python_api` from a source checkout) |
+| `ssp4sim` | `SSP4SIM_PYTHON_PATH` | a `pyssp4sim` package (for example `build/src/public/pyssp4sim` from a source checkout) |
 
 For example, to run the ssp4sim backend against a local source build instead
 of the pip-installed wheel:
 
 ```bash
-export SSP4SIM_PYTHON_PATH=/path/to/ssp4sim/build/public/python_api
+export SSP4SIM_PYTHON_PATH=/path/to/ssp4sim/build/src/public/pyssp4sim
 pyssp-simulate run model.ssp --backend ssp4sim --stop-time 1
 ```
 

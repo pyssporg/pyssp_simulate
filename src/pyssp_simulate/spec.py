@@ -41,8 +41,9 @@ class SimulationSpec:
     :param omsimulator_options: OMSimulator only. Extra engine command-line
         options applied before the run. Empty means "whatever the backend
         already applies".
-    :param realtime: ssp4sim only. Pace the simulation to wall-clock time.
-        Other backends ignore it.
+    :param realtime: ssp4sim only. Pace the simulation to wall-clock time
+        (mapped to ``simulation.speed = 1.0`` on ssp4sim 0.4+). Other backends
+        ignore it.
     :param recording_interval: ssp4sim only. Seconds between recorded CSV
         samples. ``None`` records every communication step. Other backends
         ignore it.
