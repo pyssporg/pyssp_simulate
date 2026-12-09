@@ -7,11 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-09
+
 ### Changed
 
 - Bump the `pyssp4sim` engine pin to v0.4.1 (public GitHub release wheel).
   ssp4sim 0.4 removed `simulation.realtime`; the backend now maps
   `SimulationSpec.realtime` to `simulation.speed` (0.0 unlimited, 1.0 realtime).
+- ssp4sim 0.4.1 also records the initial sample, so the backend now returns
+  `STEP_COUNT + 1` rows (indices 0 .. STEP_COUNT); the recording-grid test
+  expects that engine behaviour.
 
 ## [0.4.0] - 2026-11-24
 

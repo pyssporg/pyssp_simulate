@@ -70,16 +70,16 @@ from pyssp_simulate.result import read_result_csv
 # * fmpy records each sample after stepping, so the value of step k lands
 #   under the step's start timestamp: indices 0 .. STEP_COUNT - 1, last
 #   timestamp STOP - STEP.
-# * ssp4sim records start-of-step values: indices 1 .. STEP_COUNT, first
-#   timestamp START + STEP, last timestamp STOP.
+# * ssp4sim 0.4.1 records the initial sample and every step boundary:
+#   indices 0 .. STEP_COUNT, first timestamp START, last timestamp STOP.
 # * OMSimulator logs every step boundary including both ends: indices
 #   0 .. STEP_COUNT (with event output disabled, see ``spec_kwargs``).
 # * cosim (libcosim) logs every communication step over [START, STOP]:
 #   indices 0 .. STEP_COUNT. Unverified here: the binary is not installed.
-RECORDING_FIRST_INDEX = {"fmpy": 0, "ssp4sim": 1, "omsimulator": 0, "cosim": 0}
+RECORDING_FIRST_INDEX = {"fmpy": 0, "ssp4sim": 0, "omsimulator": 0, "cosim": 0}
 RECORDING_SAMPLE_COUNT = {
     "fmpy": STEP_COUNT,
-    "ssp4sim": STEP_COUNT,
+    "ssp4sim": STEP_COUNT + 1,
     "omsimulator": STEP_COUNT + 1,
     "cosim": STEP_COUNT + 1,
 }

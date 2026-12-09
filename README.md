@@ -27,7 +27,7 @@ pyssp_simulate is not yet published on PyPI; install the wheel from a
 checkout or git clone needed:
 
 ```bash
-pip install https://github.com/pyssporg/pyssp_simulate/releases/download/v0.4.0/pyssp_simulate-0.4.0-py3-none-any.whl
+pip install https://github.com/pyssporg/pyssp_simulate/releases/download/v0.4.1/pyssp_simulate-0.4.1-py3-none-any.whl
 ```
 
 (Bump the version in the URL to pin a different release.) Alternatively,
